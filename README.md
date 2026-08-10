@@ -27,4 +27,21 @@ Some third-party dependencies are included that are licensed under different ter
 All packages included are distributed in the hope that they will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the licenses for more details.
 
 
+### Nix / NixOS
+
+The flake builds this ROS 2 branch against ROS 2 Jazzy on x86_64-linux and
+aarch64-linux. It exports both workspace packages separately:
+
+```console
+nix build .#costmap-converter-msgs
+nix build .#costmap-converter
+nix flake check
+```
+
+Run `nix develop` for a shell containing the built packages, ROS tooling, and
+`colcon`. Consumers that already apply `nix-ros-overlay.overlays.default` can
+also apply this flake's `overlays.default`; it exposes
+`costmap-converter-msgs` and `costmap-converter` at the top level of their
+package set.
+
 
