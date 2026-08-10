@@ -92,6 +92,11 @@ public:
   //! Update internal parameters
   void updateParameters(const cv::SimpleBlobDetector::Params& parameters);
 
+  // OpenCV 4.13 made these accessors pure virtual. Keeping them available on
+  // older OpenCV releases as ordinary methods preserves source compatibility.
+  void setParams(const cv::SimpleBlobDetector::Params& parameters) { params_ = parameters; }
+  cv::SimpleBlobDetector::Params getParams() const { return params_; }
+
 protected:
   struct Center
   {

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.10)
 project(costmap_converter)
 
 # Set to Release in order to speed up the program significantly
@@ -16,27 +16,33 @@ find_package(ament_cmake REQUIRED)
 find_package(class_loader REQUIRED)
 find_package(costmap_converter_msgs REQUIRED)
 find_package(cv_bridge REQUIRED)
+find_package(Eigen3 REQUIRED)
 find_package(geometry_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
 find_package(nav2_costmap_2d REQUIRED)
-find_package(tf2 REQUIRED)
-find_package(tf2_geometry_msgs REQUIRED)
-find_package(tf2_ros REQUIRED)
 find_package(OpenCV REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+find_package(tf2 REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
+find_package(tf2_ros REQUIRED)
+find_package(visualization_msgs REQUIRED)
 
 set(dependencies
     class_loader
     costmap_converter_msgs
     cv_bridge
     geometry_msgs
+    nav_msgs
     nav2_costmap_2d
+    pluginlib
+    rclcpp
+    rclcpp_lifecycle
     tf2
     tf2_geometry_msgs
     tf2_ros
-    OpenCV
-    pluginlib
-    rclcpp
+    visualization_msgs
 )
 
 include_directories(
@@ -59,6 +65,7 @@ add_library(costmap_converter SHARED
 ament_target_dependencies(costmap_converter 
     ${dependencies}
 )
+target_link_libraries(costmap_converter Eigen3::Eigen ${OpenCV_LIBRARIES})
 
 add_executable(standalone_converter src/costmap_converter_node.cpp)
 
